@@ -1,0 +1,223 @@
+
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KOSBA ISLAMIA | Madrasah Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main class="shell">
+
+  <header>
+    <div class="logo">
+      <img src="../images/logo.png" alt="মাদ্রাসার লোগো">
+    </div>
+    <div>
+      <h1>KOSBA ISLAMIA DAKHIL MADRASAH</h1>
+      <p>EIIN: 131805 · মাদ্রাসা ব্যবস্থাপনা সিস্টেম</p>
+      <p>কসবা, লিপাইগঞ্জ, নবীগঞ্জ, হবিগঞ্জ</p>
+    </div>
+  </header>
+
+  <section id="setup" class="card hidden">
+    <h2>সিস্টেম কনফিগারেশন</h2>
+    <p>প্রথমে config.js ফাইলে Supabase URL ও anon key বসান। এরপর SQL ফাইলটি Supabase SQL Editor-এ রান করুন।</p>
+  </section>
+
+  <section id="login" class="card">
+    <h2>লগইন</h2>
+    <label>ইমেইল
+      <input id="email" type="email" placeholder="আপনার ইমেইল">
+    </label>
+    <label>পাসওয়ার্ড
+      <input id="password" type="password" placeholder="পাসওয়ার্ড">
+    </label>
+    <button id="loginBtn">লগইন করুন</button>
+    <p id="loginMsg" class="muted">প্রশাসকের তৈরি করা অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+  </section>
+
+  <section class="card" id="teacherApplicationArea">
+    <button id="teacherApplicationBtn" type="button">
+      শিক্ষক আবেদন করুন
+    </button>
+
+    <div id="teacherApplicationForm" style="display:none;">
+      <h2>শিক্ষক অ্যাকাউন্টের আবেদন</h2>
+
+      <form id="publicTeacherForm">
+
+        <label>শিক্ষক আইডি
+          <input name="teacher_id" required>
+        </label>
+
+        <label>শিক্ষকের পূর্ণ নাম
+          <input name="full_name" required>
+        </label>
+
+        <label>মোবাইল নম্বর
+          <input name="phone" type="tel" required>
+        </label>
+<label>ইমেইল ঠিকানা
+  <input name="email" type="email" required
+         placeholder="আপনার ইমেইল দিন">
+</label>
+        <label>পদবি
+          <input name="designation" placeholder="যেমন: সহকারী শিক্ষক">
+        </label>
+
+        <button type="submit">আবেদন জমা দিন</button>
+      </form>
+
+      <p id="teacherApplicationMessage"></p>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+
+    <div class="toolbar">
+      <div>
+        <b id="welcome">স্বাগতম</b>
+        <span id="role" class="pill"></span>
+      </div>
+      <button class="light" id="logoutBtn">লগআউট</button>
+    </div>
+
+    <nav id="nav">
+      <button data-tab="dashboard">ড্যাশবোর্ড</button>
+      <button data-tab="students">শিক্ষার্থী</button>
+      <button data-tab="staff">শিক্ষক-কর্মচারী</button>
+      <button data-tab="attendance">হাজিরা</button>
+      <button data-tab="fees">হিসাব ও ফি</button>
+      <button data-tab="exams">পরীক্ষা</button>
+      <button data-tab="results">পরীক্ষার ফলাফল</button>
+      <button data-tab="admissions">ভর্তি আবেদন</button>
+      <button data-tab="teacherApplications">শিক্ষক আবেদনসমূহ</button>
+      <button data-tab="books">লাইব্রেরি</button>
+      <button data-tab="reports">রিপোর্ট</button>
+    </nav>
+
+    <div id="content" class="card"></div>
+
+  </section>
+
+  <section class="card" id="onlineAdmissionArea">
+    <button id="onlineAdmissionBtn" type="button">
+      অনলাইন ভর্তি আবেদন
+    </button>
+
+    <div id="onlineAdmissionForm" style="display:none;">
+
+      <h2>অনলাইন ভর্তি আবেদন ফরম</h2>
+
+      <form id="publicAdmissionForm">
+
+        <label>শিক্ষার্থীর নাম
+          <input name="name" required>
+        </label>
+
+        <label>পিতার নাম
+          <input name="father_name" required>
+        </label>
+
+        <label>মাতার নাম
+          <input name="mother_name" required>
+        </label>
+
+        <label>জন্মতারিখ
+          <input name="date_of_birth" type="date">
+        </label>
+
+        <label>মোবাইল নম্বর
+          <input name="phone" required>
+        </label>
+
+        <label>ভর্তির শ্রেণি
+          <input name="class_name" required>
+        </label>
+
+        <label>ঠিকানা
+          <input name="address" required>
+        </label>
+
+        <label>পিতার NID নম্বর
+          <input name="father_nid">
+        </label>
+
+        <label>মাতার NID নম্বর
+          <input name="mother_nid">
+        </label>
+
+        <label>জন্মনিবন্ধন নম্বর
+          <input name="birth_registration_no">
+        </label>
+
+        <label>পিতার মোবাইল
+          <input name="father_phone">
+        </label>
+
+        <label>মাতার মোবাইল
+          <input name="mother_phone">
+        </label>
+
+        <label>অভিভাবকের নাম
+          <input name="guardian_name">
+        </label>
+
+        <label>অভিভাবকের মোবাইল
+          <input name="guardian_phone">
+        </label>
+
+
+<label>পূর্বের প্রতিষ্ঠানের নাম
+  <input name="previous_institution">
+</label>
+
+<label>পূর্বের শ্রেণি
+  <input name="previous_class">
+</label>
+
+<label>পূর্বের রেজিস্ট্রেশন নম্বর
+  <input name="previous_registration_no">
+</label>
+
+<label>পূর্বের পাসের সন
+  <input name="previous_passing_year" type="number">
+</label>
+
+<label>পূর্বের গ্রুপ
+  <select name="previous_group">
+    <option value="">নির্বাচন করুন</option>
+    <option value="বিজ্ঞান">বিজ্ঞান</option>
+    <option value="মানবিক">মানবিক</option>
+    <option value="ব্যবসায় শিক্ষা">ব্যবসায় শিক্ষা</option>
+  </select>
+</label>
+
+        <label>শিক্ষার্থীর ছবি
+          <input type="file" name="student_photo" accept="image/*">
+        </label>
+
+        <button type="submit">আবেদন জমা দিন</button>
+
+      </form>
+
+      <p id="admissionMessage"></p>
+
+    </div>
+  </section>
+
+  <footer>
+    © KOSBA ISLAMIA DAKHIL MADRASAH · অনলাইন ব্যবস্থাপনা
+  </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

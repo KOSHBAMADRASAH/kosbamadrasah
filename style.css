@@ -1,0 +1,143 @@
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#172b25;font-family:system-ui,"Noto Sans Bengali",sans-serif}.shell{max-width:1100px;margin:auto;padding:18px}header{display:flex;gap:14px;align-items:center;padding:20px 0}header h1{font-size:19px;margin:0}header h1{
+  color:#087b52;
+  font-size:22px;
+  font-weight:700;
+}
+header p{
+  margin:5px 0;
+  line-height:1.6;
+}header p,.muted,footer{color:#64756e;font-size:13px}.logo{
+  background:linear-gradient(135deg,#087b52,#0ba36c);
+  color:white;
+  border-radius:14px;
+  box-shadow:0 4px 12px #087b5240;
+}.card{background:white;border:1px solid #dce6e1;border-radius:14px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #193b2910}h2{font-size:19px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:600;margin:10px 0}input,select{display:block;width:100%;padding:11px;border:1px solid #ccd9d2;border-radius:8px;margin-top:6px;font:inherit}button{background:#087b52;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font:inherit}button.light{background:#e7f1ec;color:#17533c}nav{display:flex;gap:7px;overflow:auto;padding:8px 0}nav button{white-space:nowrap;font-size:13px}.toolbar{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.pill{margin-left:8px;background:#e2f3e9;padding:4px 8px;border-radius:20px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#eff6f2;border-radius:10px;padding:15px}.stat b{display:block;font-size:25px;margin-top:6px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #e4ebe7;white-space:nowrap}.hidden{display:none!important}.notice{padding:10px;background:#fff7df;border-radius:8px;font-size:13px;margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}footer{text-align:center;padding:20px}@media print{nav,button,footer{display:none!important}.card{box-shadow:none}}.report-logo.logo img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  overflow: hidden;
+}
+  display:block;
+  width:90px;
+  height:90px;
+  object-fit:contain;
+  margin:0 auto 10px;
+}
+.logo img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+/* Dashboard Design */
+#content > h2 {
+  color: #087b52;
+  font-size: 23px;
+  margin-bottom: 22px;
+}
+
+#content .grid {
+  gap: 16px;
+}
+
+#content .stat {
+  background: linear-gradient(135deg, #ffffff, #e8f5ee);
+  border: 1px solid #d5e9dd;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 12px #087b5212;
+  transition: 0.2s;
+}
+
+#content .stat b {
+  color: #087b52;
+  font-size: 30px;
+}
+/* তালিকার সারি ও কলাম ঠিক করা */
+#rows {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+#rows table {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+#rows thead {
+  display: table-header-group;
+}
+
+#rows tbody {
+  display: table-row-group;
+}
+
+#rows tr {
+  display: table-row;
+}
+
+#rows th,
+#rows td {
+  display: table-cell;
+  padding: 10px;
+  border: 1px solid #dce6e1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+/* তালিকার সারি ও কলাম ঠিক করা */
+#rows {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+#rows table {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+#rows thead {
+  display: table-header-group;
+}
+
+#rows tbody {
+  display: table-row-group;
+}
+
+#rows tr {
+  display: table-row;
+}
+
+#rows th,
+#rows td {
+  display: table-cell;
+  padding: 10px 12px;
+  border: 1px solid #dce6e1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
