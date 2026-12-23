@@ -3685,9 +3685,11 @@ async function list(key, searchText = "", activeStatus = true) {
   console.log("LIST FUNCTION CALLED:", key);
 
   // সক্রিয় ও নিষ্ক্রিয় শিক্ষক এবং শিক্ষার্থী আলাদা করে দেখানো
-if (key === "students") {
+
+if (key === "students" || key === "staff") {
   query = query.eq("is_active", activeStatus);
 }
+
 console.log("ACTIVE STATUS FILTER:", key, activeStatus);
 // শিক্ষক শুধু নিজের বরাদ্দকৃত শ্রেণির শিক্ষার্থী দেখবেন
 if (key === "students" && profile?.role === "teacher") {
