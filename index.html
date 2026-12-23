@@ -1,0 +1,377 @@
+
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KOSBA ISLAMIA | Madrasah Management</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+/* শিক্ষার্থী আইডি কার্ড */
+.student-id-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.student-id-card {
+  width: 320px;
+  min-height: 430px;
+  padding: 18px;
+  border: 2px solid #176b45;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  text-align: center;
+  box-sizing: border-box;
+  page-break-inside: avoid;
+}
+
+.student-id-card h3 {
+  color: #176b45;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.student-card-photo img {
+  width: 105px;
+  height: 125px;
+  object-fit: cover;
+  border: 2px solid #176b45;
+  border-radius: 8px;
+}
+
+.student-id-card p {
+  text-align: left;
+  font-size: 14px;
+  margin: 9px 0;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #studentIdCardResult,
+  #studentIdCardResult * {
+    visibility: visible;
+  }
+
+  #studentIdCardResult {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  #studentIdCardResult button {
+    display: none !important;
+  }
+
+  .student-id-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 320px);
+    gap: 12px;
+  }
+
+  .student-id-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+.student-card-logo img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.school-address {
+  text-align: center !important;
+  font-size: 11px !important;
+}
+
+.principal-signature {
+  margin-top: 25px;
+  text-align: right;
+}
+
+.signature-line {
+  width: 110px;
+  border-top: 1px solid #333;
+  margin-left: auto;
+}
+
+.principal-signature p {
+  text-align: right;
+  font-size: 11px;
+}
+.principal-signature {
+  display: block !important;
+  margin-top: 30px !important;
+  padding-top: 10px;
+  text-align: right !important;
+}
+
+.signature-line {
+  display: block;
+  width: 120px;
+  border-top: 1px solid #000;
+  margin-left: auto;
+}
+
+.principal-signature p {
+  display: block;
+  text-align: right !important;
+  font-size: 12px !important;
+}
+.student-id-card {
+  min-height: 500px !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.principal-signature {
+  display: block !important;
+  width: 100%;
+  margin-top: auto !important;
+  padding-top: 25px;
+  text-align: right !important;
+}
+
+.signature-line {
+  display: block !important;
+  width: 120px;
+  border-top: 1px solid #000;
+  margin-left: auto;
+}
+
+.principal-signature p {
+  display: block !important;
+  text-align: right !important;
+  font-size: 12px !important;
+}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+  <header>
+    <div class="logo">
+      <img src="../images/logo.png" alt="মাদ্রাসার লোগো">
+    </div>
+    <div>
+      <h1>KOSBA ISLAMIA DAKHIL MADRASAH</h1>
+      <p>EIIN: 131805 · মাদ্রাসা ব্যবস্থাপনা সিস্টেম</p>
+      <p>কসবা, লিপাইগঞ্জ, নবীগঞ্জ, হবিগঞ্জ</p>
+    </div>
+  </header>
+
+  <section id="setup" class="card hidden">
+    <h2>সিস্টেম কনফিগারেশন</h2>
+    <p>প্রথমে config.js ফাইলে Supabase URL ও anon key বসান। এরপর SQL ফাইলটি Supabase SQL Editor-এ রান করুন।</p>
+  </section>
+
+  <section id="login" class="card">
+    <h2>লগইন</h2>
+    
+    <label>লগইন আইডি
+  <input id="email" type="text"
+         placeholder="অ্যাডমিনের ইমেইল অথবা শিক্ষকের আইডি"
+         required>
+</label>
+    <label>পাসওয়ার্ড
+      <input id="password" type="password" placeholder="পাসওয়ার্ড">
+    </label>
+    <button id="loginBtn">লগইন করুন</button>
+    <p id="loginMsg" class="muted">প্রশাসকের তৈরি করা অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+  </section>
+
+  <section class="card" id="teacherApplicationArea">
+    <button id="teacherApplicationBtn" type="button">
+      শিক্ষক আবেদন করুন
+    </button>
+
+    <div id="teacherApplicationForm" style="display:none;">
+      <h2>শিক্ষক অ্যাকাউন্টের আবেদন</h2>
+
+      <form id="publicTeacherForm">
+
+        <label>শিক্ষক আবেদন নম্বর
+  <input value="আবেদন জমা হলে স্বয়ংক্রিয়ভাবে তৈরি হবে" disabled>
+</label>
+
+        <label>শিক্ষকের পূর্ণ নাম
+          <input name="full_name" required>
+        </label>
+
+        <label>মোবাইল নম্বর
+          <input name="phone" type="tel" required>
+        </label>
+<label>ইমেইল ঠিকানা
+  <input name="email" type="email" required
+         placeholder="আপনার ইমেইল দিন">
+</label>
+        <label>পদবি
+          <input name="designation" placeholder="যেমন: সহকারী শিক্ষক">
+        </label>
+
+        <button type="submit">আবেদন জমা দিন</button>
+      </form>
+
+      <p id="teacherApplicationMessage"></p>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+
+    <div class="toolbar">
+      <div>
+        <b id="welcome">স্বাগতম</b>
+        <span id="role" class="pill"></span>
+      </div>
+      <button class="light" id="logoutBtn">লগআউট</button>
+    </div>
+
+    <nav id="nav">
+      <button data-tab="dashboard">ড্যাশবোর্ড</button>
+      <button data-tab="students">শিক্ষার্থী</button>
+      <button data-tab="studentIdCards">শিক্ষার্থী আইডি কার্ড</button>
+      <button data-tab="staff">শিক্ষক-কর্মচারী</button>
+      <button data-tab="inactiveStaff">নিষ্ক্রিয় শিক্ষক</button>
+      <button data-tab="attendance">হাজিরা</button>
+      <button data-tab="fees">হিসাব ও ফি</button>
+      <button data-tab="exams">পরীক্ষা</button>
+      <button data-tab="continuousAssessments">ধারাবাহিক মূল্যায়ন</button>
+      <button data-tab="results">পরীক্ষার ফলাফল</button>
+      <button data-tab="admissions">ভর্তি আবেদন</button>
+      <button data-tab="teacherApplications">শিক্ষক আবেদনসমূহ</button>
+      <button data-tab="teacherClasses">শিক্ষক শ্রেণি বরাদ্দ</button>
+      <button data-tab="books">লাইব্রেরি</button>
+      <button data-tab="textbooks">পাঠ্যবই ও সিলেবাস</button>
+      <button data-tab="reports">রিপোর্ট</button>
+    </nav>
+
+    <div id="content" class="card"></div>
+
+  </section>
+
+  <section class="card" id="onlineAdmissionArea">
+    <button id="onlineAdmissionBtn" type="button">
+      অনলাইন ভর্তি আবেদন
+    </button>
+
+    <div id="onlineAdmissionForm" style="display:none;">
+
+      <h2>অনলাইন ভর্তি আবেদন ফরম</h2>
+
+      <form id="publicAdmissionForm">
+
+        <label>শিক্ষার্থীর নাম
+          <input name="name" required>
+        </label>
+
+        <label>পিতার নাম
+          <input name="father_name" required>
+        </label>
+
+        <label>মাতার নাম
+          <input name="mother_name" required>
+        </label>
+
+        <label>জন্মতারিখ
+          <input name="date_of_birth" type="date">
+        </label>
+
+        <label>মোবাইল নম্বর
+          <input name="phone" required>
+        </label>
+
+        <label>ভর্তির শ্রেণি
+          <input name="class_name" required>
+        </label>
+
+        <label>ঠিকানা
+          <input name="address" required>
+        </label>
+
+        <label>পিতার NID নম্বর
+          <input name="father_nid">
+        </label>
+
+        <label>মাতার NID নম্বর
+          <input name="mother_nid">
+        </label>
+
+        <label>জন্মনিবন্ধন নম্বর
+          <input name="birth_registration_no">
+        </label>
+
+        <label>পিতার মোবাইল
+          <input name="father_phone">
+        </label>
+
+        <label>মাতার মোবাইল
+          <input name="mother_phone">
+        </label>
+
+        <label>অভিভাবকের নাম
+          <input name="guardian_name">
+        </label>
+
+        <label>অভিভাবকের মোবাইল
+          <input name="guardian_phone">
+        </label>
+
+
+<label>পূর্বের প্রতিষ্ঠানের নাম
+  <input name="previous_institution">
+</label>
+
+<label>পূর্বের শ্রেণি
+  <input name="previous_class">
+</label>
+
+<label>পূর্বের রেজিস্ট্রেশন নম্বর
+  <input name="previous_registration_no">
+</label>
+
+<label>পূর্বের পাসের সন
+  <input name="previous_passing_year" type="number">
+</label>
+
+<label>পূর্বের গ্রুপ
+  <select name="previous_group">
+    <option value="">নির্বাচন করুন</option>
+    <option value="বিজ্ঞান">বিজ্ঞান</option>
+    <option value="মানবিক">মানবিক</option>
+    <option value="ব্যবসায় শিক্ষা">ব্যবসায় শিক্ষা</option>
+  </select>
+</label>
+
+        <label>শিক্ষার্থীর ছবি
+          <input type="file" name="student_photo" accept="image/*">
+        </label>
+
+        <button type="submit">আবেদন জমা দিন</button>
+
+      </form>
+
+      <p id="admissionMessage"></p>
+
+    </div>
+  </section>
+
+  <footer>
+    © KOSBA ISLAMIA DAKHIL MADRASAH · অনলাইন ব্যবস্থাপনা
+  </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
