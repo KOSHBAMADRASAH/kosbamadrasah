@@ -267,3 +267,41 @@ header p{
     font-size: 18px;
   }
 }
+/* মাদ্রাসার নতুন বাংলা হেডার */
+.school-header {
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 0 20px;
+  overflow: hidden;
+  border: 2px solid #176b45;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 70, 40, 0.12);
+}
+
+.school-header img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .school-header {
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+}
+.school-header {
+  width: 100%;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid #176b45;
+}
+
+.school-header img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

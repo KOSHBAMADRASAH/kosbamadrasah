@@ -2007,16 +2007,28 @@ c.innerHTML = `
   <h2>${modules[key][0]} ব্যবস্থাপনা</h2>
 
   ${key === "students" && profile?.role === "admin" ? `
-    <div class="actions">
-      <button type="button" id="showActiveStudents">
-        সক্রিয় শিক্ষার্থী
-      </button>
+  <div class="actions">
+    <button type="button" id="showActiveStudents">
+      সক্রিয় শিক্ষার্থী
+    </button>
 
-      <button type="button" class="light" id="showInactiveStudents">
-        নিষ্ক্রিয় শিক্ষার্থী
-      </button>
-    </div>
-  ` : ""}
+    <button type="button" class="light" id="showInactiveStudents">
+      নিষ্ক্রিয় শিক্ষার্থী
+    </button>
+  </div>
+` : ""}
+
+${key === "staff" && profile?.role === "admin" ? `
+  <div class="actions">
+    <button type="button" id="showActiveStaff">
+      সক্রিয় শিক্ষক-কর্মচারী
+    </button>
+
+    <button type="button" class="light" id="showInactiveStaff">
+      নিষ্ক্রিয় শিক্ষক-কর্মচারী
+    </button>
+  </div>
+` : ""}
 
   ${key === "staff" && isTeacher ? `
     <p>শিক্ষক-কর্মচারীদের তালিকা (শুধু দেখার অনুমতি)</p>
@@ -2043,6 +2055,19 @@ c.innerHTML = `
 
   if (inactiveBtn) {
     inactiveBtn.onclick = () => list("students", "", false);
+  }
+}
+// সক্রিয় ও নিষ্ক্রিয় শিক্ষক-কর্মচারী
+if (key === "staff" && profile?.role === "admin") {
+  const activeBtn = $("showActiveStaff");
+  const inactiveBtn = $("showInactiveStaff");
+
+  if (activeBtn) {
+    activeBtn.onclick = () => list("staff", "", true);
+  }
+
+  if (inactiveBtn) {
+    inactiveBtn.onclick = () => list("staff", "", false);
   }
 }
 // পাঠ্যবইয়ের শিক্ষাবর্ষ চালু

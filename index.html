@@ -157,17 +157,14 @@
 <body>
 <main class="shell">
 
-  <header>
-    <div class="logo">
-      <img src="../images/logo.png" alt="মাদ্রাসার লোগো">
-    </div>
-    <div>
-      <h1>KOSBA ISLAMIA DAKHIL MADRASAH</h1>
-      <p>EIIN: 131805 · মাদ্রাসা ব্যবস্থাপনা সিস্টেম</p>
-      <p>কসবা, লিপাইগঞ্জ, নবীগঞ্জ, হবিগঞ্জ</p>
-    </div>
-  </header>
-
+ <header class="school-header">
+ <img
+  src="./madrasa-banner.png"
+  alt="কসবা ইসলামিয়া দাখিল মাদ্রাসা"
+  style="width:100%; height:auto;"
+  onerror="this.alt='ছবি পাওয়া যায়নি'; this.style.background='#ffe0e0';"
+>
+</header>
   <section id="setup" class="card hidden">
     <h2>সিস্টেম কনফিগারেশন</h2>
     <p>প্রথমে config.js ফাইলে Supabase URL ও anon key বসান। এরপর SQL ফাইলটি Supabase SQL Editor-এ রান করুন।</p>
