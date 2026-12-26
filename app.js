@@ -1,4 +1,4 @@
-
+﻿
 const cfg = window.KOSBA_CONFIG || {};
 console.log("CONFIG CHECK:", {
   configLoaded: !!window.KOSBA_CONFIG,
@@ -477,52 +477,51 @@ async function uploadStudentPhoto(file) {
 
   return path;
 }
-// পরীক্ষার নম্বর এন্ট্রি ফরম
 function formFor(key) {
-  // পাঠ্যবই ও সিলেবাস এন্ট্রি ফরম
-  if (key === "textbooks") {
-    return `
-      <form id="entry" data-table="textbooks">
-        <div class="row">
+// পাঠ্যবই ও সিলেবাস এন্ট্রি ফরম
+if (key === "textbooks") {
+  return `
+    <form id="entry" data-table="textbooks">
+      <div class="row">
 
-          <label>শ্রেণি
-            <select name="class_name" required>
-              <option value="">শ্রেণি নির্বাচন করুন</option>
-              ${["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম","৯ম","১০ম"].map(x =>
-                `<option value="${x}">${x}</option>`
-              ).join("")}
-            </select>
-          </label>
+        <label>শ্রেণি
+          <select name="class_name" required>
+            <option value="">শ্রেণি নির্বাচন করুন</option>
+            ${["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম","৯ম","১০ম"].map(x =>
+              `<option value="${x}">${x}</option>`
+            ).join("")}
+          </select>
+        </label>
 
-          <label>বিভাগ
-            <select name="group_name">
-              <option value="সাধারণ">সাধারণ</option>
-            </select>
-          </label>
+        <label>বিভাগ
+          <select name="group_name">
+            <option value="সাধারণ">সাধারণ</option>
+          </select>
+        </label>
 
-          <label>বিষয়
-            <input name="subject" required placeholder="বিষয়ের নাম">
-          </label>
+        <label>বিষয়
+          <input name="subject" required placeholder="বিষয়ের নাম">
+        </label>
 
-          <label>বইয়ের নাম
-            <input name="title" required placeholder="বইয়ের নাম লিখুন">
-          </label>
+        <label>বইয়ের নাম
+          <input name="title" required placeholder="বইয়ের নাম লিখুন">
+        </label>
 
-          <label>লেখক
-            <input name="author" placeholder="লেখকের নাম">
-          </label>
+        <label>লেখক
+          <input name="author" placeholder="লেখকের নাম">
+        </label>
 
-          <label>শিক্ষাবর্ষ
-  <select name="academic_year" id="textbookAcademicYear" required>
-    <option value="">বিষয় নির্বাচন করুন</option>
-  </select>
-</label>
+        <label>শিক্ষাবর্ষ
+          <select name="academic_year" id="textbookAcademicYear" required>
+            <option value="">বিষয় নির্বাচন করুন</option>
+          </select>
+        </label>
 
-        </div>
-        <button>বই সংরক্ষণ করুন</button>
-      </form>
-    `;
-  }
+      </div>
+      <button>বই সংরক্ষণ করুন</button>
+    </form>
+  `;
+}
   if (key === "exams") {
     return `
       <form id="entry" data-table="exams">
@@ -612,9 +611,24 @@ function formFor(key) {
       </form>
     `;
   }
+  // সর্বশেষ নির্বাচিত শিক্ষার্থী শ্রেণি
+const savedStudentClass =
+  key === "students"
+    ? localStorage.getItem("studentEntryClass") || ""
+    : "";
   const cols = modules[key][1].split(",");
   const isStudentEditing = key === "students" && editingId !== null;
-
+const staffCategoryField = key === "staff"
+  ? `
+    <label>কর্মচারীর শ্রেণি
+      <select name="employment_category" required>
+        <option value="">নির্বাচন করুন</option>
+        <option value="teacher">শিক্ষক</option>
+        <option value="fourth_class">৪র্থ শ্রেণীর কর্মচারী</option>
+      </select>
+    </label>
+  `
+  : "";
   const photoField = key === "students"
   ? `<label>শিক্ষার্থীর ছবি
       <input type="file" name="student_photo" accept="image/*">
@@ -626,7 +640,9 @@ function formFor(key) {
   : "";
   return `<form id="entry" data-table="${key}">
     <div class="row">
-      ${cols
+  ${staffCategoryField}
+
+  ${cols
   .filter(c => {
   if (key === "staff" && ["teacher_index", "is_active"].includes(c)) {
     return false;
@@ -655,15 +671,34 @@ function formFor(key) {
       `;
     }
 
-    return `
-      <label>${labels[c] || c}
-        <input name="${c}"
-          ${["amount","marks","total_marks","quantity","roll"].includes(c) ? "type=number" : ""}
-          ${["paid_date","attendance_date","date_of_birth"].includes(c) ? "type=date" : ""}
-          ${["name","title","amount","roll","class_name"].includes(c) ? "required" : ""}
-        >
-      </label>
-    `;
+   return `
+  <label>${labels[c] || c}
+
+    ${
+      key === "students" && c === "class_name"
+        ? `
+         <select name="class_name" required
+  onchange="localStorage.setItem('studentEntryClass', this.value)">
+            <option value="">শ্রেণি নির্বাচন করুন</option>
+           ${["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম","৯ম","১০ম"].map(x =>
+  `<option value="${x}" ${savedStudentClass === x ? "selected" : ""}>${x}</option>`
+).join("")}
+          </select>
+        `
+        : `
+          <input name="${c}"
+            ${["amount","marks","total_marks","quantity","roll"].includes(c) ? "type=number" : ""}
+            ${["paid_date","attendance_date","date_of_birth"].includes(c) ? "type=date" : ""}
+            ${key === "students"
+              ? (["name", "roll"].includes(c) ? "required" : "")
+              : (["name","title","amount","roll","class_name"].includes(c) ? "required" : "")
+            }
+          >
+        `
+    }
+
+  </label>
+`;
   }).join("")}
       ${photoField}
     </div>
@@ -712,9 +747,9 @@ async function showDailyReport() {
       <label>শ্রেণি নির্বাচন করুন
         <select id="dailyClass">
           <option value="">শ্রেণি নির্বাচন করুন</option>
-          ${["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম","৯ম","১০ম"].map(x =>
-            `<option value="${x}">${x}</option>`
-          ).join("")}
+        ${["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম","৯ম","১০ম"].map(x =>
+  `<option value="${x}">${x}</option>`
+).join("")}
         </select>
       </label>
 
@@ -2035,13 +2070,22 @@ ${key === "staff" && profile?.role === "admin" ? `
   ` : formFor(key)}
 
   <div class="actions">
-    <input id="searchStudent" type="text"
-      placeholder="নাম, রোল, শ্রেণি বা প্রয়োজনীয় তথ্য দিয়ে খুঁজুন">
+  ${key === "exams" ? `
+    <select id="examListClass" style="min-width:140px;">
+      <option value="">সব শ্রেণি</option>
+      ${["১ম","২য়","৩য়","৪র্থ","৫ম","৬ষ্ঠ","৭ম","৮ম","৯ম","১০ম"].map(x =>
+        `<option value="${x}">${x}</option>`
+      ).join("")}
+    </select>
+  ` : ""}
 
-    <button type="button" class="light" id="refresh">
-      তালিকা রিফ্রেশ
-    </button>
-  </div>
+  <input id="searchStudent" type="text"
+    placeholder="নাম, রোল, শ্রেণি বা প্রয়োজনীয় তথ্য দিয়ে খুঁজুন">
+
+  <button type="button" class="light" id="refresh">
+    তালিকা রিফ্রেশ
+  </button>
+</div>
 
   <div id="rows" class="tablewrap"></div>
 `;
@@ -2236,45 +2280,56 @@ rollSearch.addEventListener("keydown", e => {
 });
 // শ্রেণি অনুযায়ী পরীক্ষার বিষয় তালিকা
 const examSubjectsByClass = {
-  "১ম": [
+   "১ম": [
+    "কুরআন মাজিদ ও তাজভিদ",
+    "আরবি ১ম পত্র",
+    "আকাইদ ও ফিকহ",
     "বাংলা",
     "ইংরেজি",
-    "গণিত",
-    "প্রাথমিক বিজ্ঞান",
-    "বাংলাদেশ ও বিশ্বপরিচয়",
-    "ইসলাম ও নৈতিক শিক্ষা"
+    "গণিত"
   ],
+
   "২য়": [
+    "কুরআন মাজিদ ও তাজভিদ",
+    "আরবি ১ম পত্র",
+    "আকাইদ ও ফিকহ",
     "বাংলা",
     "ইংরেজি",
-    "গণিত",
-    "প্রাথমিক বিজ্ঞান",
-    "বাংলাদেশ ও বিশ্বপরিচয়",
-    "ইসলাম ও নৈতিক শিক্ষা"
+    "গণিত"
   ],
+
   "৩য়": [
+    "কুরআন মাজিদ ও তাজভিদ",
+    "আরবি ১ম পত্র",
+    "আকাইদ ও ফিকহ",
     "বাংলা",
     "ইংরেজি",
     "গণিত",
-    "প্রাথমিক বিজ্ঞান",
     "বাংলাদেশ ও বিশ্বপরিচয়",
-    "ইসলাম ও নৈতিক শিক্ষা"
+    "বিজ্ঞান"
   ],
+
   "৪র্থ": [
+    "কুরআন মাজিদ ও তাজভিদ",
+    "আরবি ১ম পত্র",
+    "আকাইদ ও ফিকহ",
     "বাংলা",
     "ইংরেজি",
     "গণিত",
-    "প্রাথমিক বিজ্ঞান",
     "বাংলাদেশ ও বিশ্বপরিচয়",
-    "ইসলাম ও নৈতিক শিক্ষা"
+    "বিজ্ঞান"
   ],
+
   "৫ম": [
+    "কুরআন মাজিদ ও তাজভিদ",
+    "আরবি ১ম পত্র",
+    "আরবি ২য় পত্র",
+    "আকাইদ ও ফিকহ",
     "বাংলা",
     "ইংরেজি",
     "গণিত",
-    "প্রাথমিক বিজ্ঞান",
     "বাংলাদেশ ও বিশ্বপরিচয়",
-    "ইসলাম ও নৈতিক শিক্ষা"
+    "বিজ্ঞান"
   ],
   "৬ষ্ঠ": [
     "কুরআন মাজিদ ও তাজভিদ",
@@ -2381,6 +2436,7 @@ function updateExamSubjects() {
 
   console.log("SELECTED CLASS:", selectedClass);
   console.log("UNIQUE SUBJECT LIST:", subjects);
+  console.table(subjects);
   console.log(
   "DROPDOWN OPTION COUNT:",
   subjectField.options.length
@@ -2637,6 +2693,21 @@ if (key === "exams") {
 if (obj.date_of_birth === "") {
   obj.date_of_birth = null;
 }
+// শিক্ষার্থীর ঐচ্ছিক খালি তথ্য
+if (key === "students") {
+  [
+    "father_name",
+    "mother_name",
+    "phone",
+    "guardian_phone",
+    "address",
+    "date_of_birth"
+  ].forEach(field => {
+    if (obj[field] === "") {
+      obj[field] = null;
+    }
+  });
+}
   // শিক্ষার্থীর ছবি আপলোড
   if (key === "students") {
     const photoFile = obj.student_photo;
@@ -2651,7 +2722,25 @@ if (obj.date_of_birth === "") {
       }
     }
   }
+// কর্মচারীর শ্রেণি যাচাই
+if (key === "staff") {
+const allowedCategories = [
+  "teacher",
+  "fourth_class"
+];
 
+  if (!allowedCategories.includes(obj.employment_category)) {
+    alert("কর্মচারীর শ্রেণি নির্বাচন করুন।");
+    return;
+  }
+
+ // ৪র্থ শ্রেণীর কর্মচারীর শিক্ষক ইনডেক্স থাকবে না
+if (obj.employment_category === "fourth_class") {
+  obj.teacher_index = null;
+}
+
+  // শিক্ষক ছাড়া অন্যদের শিক্ষক অ্যাকাউন্ট তৈরি হবে না
+}
   // শিক্ষক-কর্মচারীর ছবি আপলোড
   if (key === "staff") {
     const photoFile = obj.staff_photo;
@@ -2836,26 +2925,63 @@ if (key === "students" && editingId !== null) {
 
   if (!error) {
 
-    // পরীক্ষার ক্ষেত্রে নির্বাচিত শ্রেণি ধরে রাখা
-    let selectedExamClass = "";
+  // পরীক্ষার তথ্য সংরক্ষণ
+  let savedExam = {};
 
-    if (key === "exams") {
-      selectedExamClass = $("examClass").value;
+  if (key === "exams") {
+    savedExam = {
+      examClass: $("examClass").value,
+      examName: $("examName").value,
+      examYear: $("examYear").value,
+      subject: $("examSubject").value,
+      totalMarks: $("examTotalMarks").value
+    };
+  }
+
+  e.target.reset();
+
+  if (key === "exams") {
+
+    // আগের নির্বাচিত তথ্য ফিরিয়ে আনা
+    $("examClass").value = savedExam.examClass;
+    $("examName").value = savedExam.examName;
+    $("examYear").value = savedExam.examYear;
+
+    // শ্রেণির বিষয় তালিকা আপডেট
+    updateExamSubjects();
+
+    // বিষয় ও পূর্ণমান ফিরিয়ে আনা
+    $("examSubject").value = savedExam.subject;
+    $("examTotalMarks").value = savedExam.totalMarks;
+
+    // নতুন শিক্ষার্থীর জন্য ঘর খালি
+    $("examStudentName").value = "";
+    $("examRollValue").value = "";
+    $("examRollSearch").value = "";
+
+    $("writtenMarks").value = 0;
+    $("mcqMarks").value = 0;
+    $("practicalMarks").value = 0;
+    $("examMarks").value = 0;
+
+    $("examDuplicateStatus").textContent = "";
+
+    // নম্বরের ধরন অনুযায়ী ঘর আপডেট
+    if (typeof updateExamMarksVisibility === "function") {
+      updateExamMarksVisibility();
     }
 
-    e.target.reset();
+    editingExamId = null;
 
-    if (key === "exams") {
-  $("examClass").value = selectedExamClass;
+    const button = $("entry").querySelector(
+      'button:not([type="button"])'
+    );
 
-  $("examStudentName").value = "";
-  $("examRollValue").value = "";
-  $("examRollSearch").value = "";
-
-  updateExamSubjects();
-
-  $("examDuplicateStatus").textContent = "";
-}
+    if (button) {
+      button.textContent = "নম্বর সংরক্ষণ করুন";
+      button.disabled = true;
+    }
+  }
 
     if (key === "students" && editingId !== null) {
       editingId = null;
@@ -2911,6 +3037,26 @@ console.log("LIST LOADING FINISHED:", key);
 }
 console.log("RENDER LIST SETUP:", key);
 $("refresh").onclick = () => list(key);
+console.log("EXAM CLASS FILTER CHECK:", {
+  key: key,
+  filterElement: $("examListClass"),
+  filterValue: $("examListClass")?.value
+});
+// পরীক্ষার তালিকায় শ্রেণি পরিবর্তন হলে তালিকা আপডেট
+const examListClass = $("examListClass");
+
+if (key === "exams" && examListClass) {
+  examListClass.addEventListener("change", () => {
+  console.log("SELECTED EXAM LIST CLASS:", examListClass.value);
+console.log("EXAM FILTER CHANGE VALUE:", examListClass.value);
+  list(
+    key,
+    $("searchStudent").value,
+    true,
+    examListClass.value
+  );
+});
+}
 console.log("STAFF LIST INITIAL CALL:", key);
 list(key);
   $("searchStudent").addEventListener("input", e => {
@@ -3063,12 +3209,13 @@ async function updateTeacherApplication(id, status) {
       const { error: staffInsertError } = await sb
         .from("staff")
         .insert({
-          name: application.full_name,
-          designation: application.designation,
-          phone: application.phone,
-          teacher_index: teacherIndex,
-          is_active: true
-        });
+  name: application.full_name,
+  designation: application.designation,
+  phone: application.phone,
+  teacher_index: teacherIndex,
+  employment_category: "teacher",
+  is_active: true
+});
 
       if (staffInsertError) {
         alert("শিক্ষক তালিকায় যুক্ত হয়নি: " + staffInsertError.message);
@@ -3699,8 +3846,9 @@ subjectField.dispatchEvent(
 }
 
 // তালিকা দেখানো
-async function list(key, searchText = "", activeStatus = true) {
-  
+async function list(key, searchText = "", activeStatus = true, selectedExamClass = $("examListClass")?.value || "") {
+  console.log("LIST RECEIVED CLASS:", selectedExamClass);
+
   let query = sb
     .from(key)
     .select("*")
@@ -3740,7 +3888,12 @@ if (key === "students" && profile?.role === "teacher") {
 
   query = query.in("class_name", classNames);
 }
-  const { data, error } = await query.limit(100);
+// পরীক্ষার তালিকায় নির্বাচিত শ্রেণি অনুযায়ী ফিল্টার
+if (key === "exams" && selectedExamClass) {
+  query = query.eq("class_name", selectedExamClass);
+}
+
+const { data, error } = await query.limit(100);
   console.log("মোট পাওয়া রেকর্ড:", data?.length);
 console.log("ডাটাবেজের ত্রুটি:", error);
 console.log("প্রথম রেকর্ড:", data?.[0]);
@@ -3779,13 +3932,20 @@ if (key === "students") {
     rows.innerHTML = `<p>${esc(error.message)}</p>`;
     return;
   }
+  // সার্চ অনুযায়ী তালিকা তৈরি
+let filtered = (data || []).filter(r =>
+  Object.values(r).some(v =>
+    String(v ?? "").toLowerCase()
+      .includes(searchText.toLowerCase())
+  )
+);
 
-  let filtered = (data || []).filter(r =>
-    Object.values(r).some(v =>
-      String(v ?? "").toLowerCase()
-        .includes(searchText.toLowerCase())
-    )
+  // পরীক্ষার তালিকা নির্বাচিত শ্রেণি অনুযায়ী ফিল্টার
+if (key === "exams" && selectedExamClass) {
+  filtered = filtered.filter(r =>
+    String(r.class_name || "").trim() === selectedExamClass
   );
+}
 
   if (!filtered.length) {
     rows.innerHTML = "<p>কোনো তথ্য পাওয়া যায়নি।</p>";
@@ -3922,16 +4082,45 @@ console.log("ALL EXAM DATA:", data);
 console.log("VISIBLE KEYS:", [...visibleKeys]);
 console.log("MATCHED EXAM ROWS:", examRows);
 // বিষয় নাম স্বাভাবিক করার ফাংশন
+// পরীক্ষার তালিকায় নির্বাচিত শ্রেণি অনুযায়ী বিষয় নির্ধারণ
+console.log(
+  "SELECTED CLASS:",
+  selectedExamClass
+);
+
+console.log(
+  "DATABASE CLASS NAMES:",
+  [...new Set((data || []).map(r => r.class_name))]
+);
+const subjectSourceRows = selectedExamClass
+  ? examRows.filter(r =>
+      String(r.class_name || "").trim() === selectedExamClass
+    )
+  : examRows;
+
 const subjectNames = [
   ...new Set(
-    examRows
+    subjectSourceRows
       .map(r => normalizeExamSubject(r.subject))
       .filter(Boolean)
   )
 ].sort((a, b) => a.localeCompare(b, "bn"));
+console.log("SELECTED EXAM CLASS:", JSON.stringify(selectedExamClass));
+
+console.log(
+  "EXAM ROW CLASSES:",
+  [...new Set(examRows.map(r => JSON.stringify(r.class_name)))]
+);
+
+console.log(
+  "SUBJECT SOURCE CLASSES:",
+  [...new Set(subjectSourceRows.map(r => r.class_name))]
+);
+console.log("FINAL SUBJECT NAMES:", subjectNames);
   const studentGroups = new Map();
 
-  examRows.forEach(r => {
+// নির্বাচিত শ্রেণির রেকর্ড দিয়েই শিক্ষার্থী গ্রুপ তৈরি
+subjectSourceRows.forEach(r => {
     const groupKey = getStudentKey(r);
 
     if (!studentGroups.has(groupKey)) {
@@ -3953,6 +4142,20 @@ if (normalizedSubject) {
   });
 
   const groupedStudents = [...studentGroups.values()];
+  console.log(
+  "SELECTED CLASS FOR STUDENTS:",
+  selectedExamClass
+);
+
+console.log(
+  "GROUPED STUDENT CLASSES:",
+  [...new Set(groupedStudents.map(s => s.class_name))]
+);
+
+console.log(
+  "GROUPED STUDENT COUNT:",
+  groupedStudents.length
+);
 
   rows.innerHTML = `
     <div class="tablewrap">
@@ -4221,12 +4424,13 @@ return `<td>${esc(value)}</td>`;
         onclick="uploadStaffPhotoForExisting(${Number(r.id)})">
         ছবি আপলোড
       </button>
-            ${r.teacher_index && r.is_active
-        ? `<button type="button"
-            onclick="createTeacherAccount('KM-131805-${String(r.teacher_index).replace(/^M/, "")}')">
-            শিক্ষক অ্যাকাউন্ট তৈরি
-          </button>`
-        : ""}
+          ${r.employment_category === "teacher" &&
+  r.teacher_index && r.is_active
+  ? `<button type="button"
+      onclick="createTeacherAccount('KM-131805-${String(r.teacher_index).replace(/^M/, "")}')">
+      শিক্ষক অ্যাকাউন্ট তৈরি
+    </button>`
+  : ""}
 
     ${r.name === "মাজহারুল ইসলাম"
   ? `<button type="button"
@@ -4241,12 +4445,16 @@ return `<td>${esc(value)}</td>`;
     </button>`
   : ""}
 
-      ${!r.teacher_index
-        ? `<button type="button"
-            onclick="assignTeacherIndex(${Number(r.id)})">
-            ইনডেক্স দিন
-          </button>`
-        : "ইনডেক্স দেওয়া হয়েছে"}
+     ${r.employment_category === "fourth_class"
+  ? "৪র্থ শ্রেণীর কর্মচারী"
+  : r.employment_category === "teacher"
+    ? !r.teacher_index
+      ? `<button type="button"
+          onclick="assignTeacherIndex(${Number(r.id)})">
+          ইনডেক্স দিন
+        </button>`
+      : "ইনডেক্স দেওয়া হয়েছে"
+    : ""}
 
       <button type="button"
         onclick="toggleStaffStatus(${Number(r.id)}, ${r.is_active ? "false" : "true"})">
